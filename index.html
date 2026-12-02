@@ -2557,8 +2557,8 @@ function bot(html,list,delay){const id=++busy;chipsEl.innerHTML='';const t=docum
   setTimeout(()=>{t.remove();if(id!==busy)return;add('bot',html);chips(list||[])},delay==null?520:delay)}
 const contactChip=()=>({label:X('Location and contact','الموقع والتواصل'),fn:contact});
 function greet(){Object.keys(E).forEach(k=>delete E[k]);awaitName=false;
-  bot(X('<b>Welcome to Al Qaser Al Massi.</b><br>To direct your enquiry to the right team, please tell us who you are.','<b>مرحبًا بكم في القصر الماسي.</b><br>لتوجيه استفساركم إلى الفريق المناسب، يُرجى تحديد صفتكم.'),
-    ROLES.map(r=>({label:X(r.en,r.ar),fn:()=>role(r)})).concat([contactChip()]),400)}
+  bot(X('<b>Welcome to Al Qaser Al Massi.</b><br>For the fastest reply, WhatsApp or call us on <b>+971 55 597 4154</b>, or email <b>info@qasaralmassi.com</b>.<br>Or tell us who you are and we will route your enquiry to the right team.','<b>مرحبًا بكم في القصر الماسي.</b><br>للرد الأسرع، تواصلوا معنا عبر واتساب أو اتصلوا على <b>‎+971 55 597 4154‎</b>، أو راسلونا على <b>info@qasaralmassi.com</b>.<br>أو حدّدوا صفتكم لنوجّه استفساركم إلى الفريق المناسب.'),
+    [{label:X('WhatsApp +971 55 597 4154','واتساب ‎+971 55 597 4154'),href:'https://wa.me/971555974154?text='+encodeURIComponent('Hello Al Qaser Al Massi, I have an enquiry.')},{label:'info@qasaralmassi.com',href:'mailto:info@qasaralmassi.com'}].concat(ROLES.map(r=>({label:X(r.en,r.ar),fn:()=>role(r)}))).concat([contactChip()]),400)}
 function role(r){E.role=r;bot(X('Thank you. How may we assist you?','شكرًا لكم. كيف يمكننا مساعدتكم؟'),r.needs.map(n=>({label:X(n[0],n[1]),fn:()=>need(n)})))}
 function need(n){E.need=n;if(/meeting|Visit/.test(n[0])){E.time=null;askName();return}
   if(E.role.k==='home'){bot(X('When would you like the work completed?','متى ترغبون في إنجاز العمل؟'),TIMES.map(x=>({label:X(x[0],x[1]),fn:()=>{E.time=x;askName()}})))}
@@ -3420,7 +3420,7 @@ async function teamSave(){const [db,user]=await Promise.all([dbP,userP]);const c
 })();
 </script>
 <style>
-#assist,.cc-fab,#cc,[data-go="assist"],a[href="#assist"]{display:none!important}
+#assist,[data-go="assist"],a[href="#assist"]{display:none!important}
 @media (max-width:760px){.madeln{display:none!important}}
 </style>
 <style>
